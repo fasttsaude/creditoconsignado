@@ -3,6 +3,7 @@
 <html lang="pt-BR">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -53,6 +54,26 @@ main {
     border-color: #1769aa;
     color: #1769aa;
     font-weight: bold;
+}
+
+.consulta-container {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+.botao-consulta {
+    display: inline-block;
+    background: #12345a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.botao-consulta:hover {
+    background: #1769aa;
 }
 
 .painel {
@@ -256,6 +277,19 @@ button {
     </div>
 
 
+    <!-- BOTÃO DE CONSULTA DE CONTRATO -->
+
+    <div class="consulta-container">
+
+        <a href="contrato.html" class="botao-consulta">
+
+            Consultar contrato
+
+        </a>
+
+    </div>
+
+
     <!-- TELA 1: DADOS DO CLIENTE -->
 
     <section class="painel" id="tela1">
@@ -345,49 +379,17 @@ button {
                         Selecione o banco
                     </option>
 
-                    <option value="001">
-                        001 – Banco do Brasil
-                    </option>
-
-                    <option value="003">
-                        003 – Banco da Amazônia
-                    </option>
-
-                    <option value="004">
-                        004 – Banco do Nordeste do Brasil
-                    </option>
-
-                    <option value="033">
-                        033 – Santander Brasil
-                    </option>
-
-                    <option value="041">
-                        041 – Banrisul
-                    </option>
-
-                    <option value="070">
-                        070 – BRB
-                    </option>
-
-                    <option value="104">
-                        104 – Caixa Econômica Federal
-                    </option>
-
-                    <option value="208">
-                        208 – BTG Pactual
-                    </option>
-
-                    <option value="237">
-                        237 – Bradesco
-                    </option>
-
-                    <option value="341">
-                        341 – Itaú Unibanco
-                    </option>
-
-                    <option value="422">
-                        422 – Banco Safra
-                    </option>
+                    <option value="001">001 – Banco do Brasil</option>
+                    <option value="003">003 – Banco da Amazônia</option>
+                    <option value="004">004 – Banco do Nordeste do Brasil</option>
+                    <option value="033">033 – Santander Brasil</option>
+                    <option value="041">041 – Banrisul</option>
+                    <option value="070">070 – BRB</option>
+                    <option value="104">104 – Caixa Econômica Federal</option>
+                    <option value="208">208 – BTG Pactual</option>
+                    <option value="237">237 – Bradesco</option>
+                    <option value="341">341 – Itaú Unibanco</option>
+                    <option value="422">422 – Banco Safra</option>
 
                 </select>
 
@@ -468,7 +470,6 @@ button {
 
         <div class="operacoes">
 
-
             <label class="opcao">
 
                 <input
@@ -478,11 +479,11 @@ button {
                 >
 
                 <span class="valor">
-                    R$ 29.907,12
+                    R$ 27.008,07
                 </span>
 
                 <span class="parcelas">
-                    48 parcelas de R$ 729,87
+                    48 parcelas de R$ 667,94
                 </span>
 
             </label>
@@ -497,11 +498,11 @@ button {
                 >
 
                 <span class="valor">
-                    R$ 21.203,17
+                    R$ 18.591,41
                 </span>
 
                 <span class="parcelas">
-                    48 parcelas de R$ 550,19
+                    48 parcelas de R$ 474,93
                 </span>
 
             </label>
@@ -693,15 +694,16 @@ button {
         <h2>Proposta recebida</h2>
 
         <p>
-            <strong>PROPOSTA ESPECIAL RECEBIDA</strong>
-            Aguarde retorno pelos contatos informados.
-            Prazo superior ao habitual!
+            Proposta recebida no período de recesso.
+            Aguarde retorno pelos contatos informados,
+            utilizando exclusivamente os canais oficiais
+            da instituição.
         </p>
 
         <p>
             <strong>
-                NECESSÁRIO RECOLHIMENTO DE TAXA DE ABERTURA DE CRÉDITO.
-                Procure seu corretor
+                Não realize pagamentos antecipados,
+                como TAC, para liberar crédito.
             </strong>
         </p>
 
@@ -711,7 +713,6 @@ button {
 
 
 <script>
-
 
 // ======================================
 // NAVEGAÇÃO ENTRE AS TELAS
@@ -727,7 +728,6 @@ function mostrarTela(numero) {
 
     }
 
-
     for (let i = 1; i <= 3; i++) {
 
         document
@@ -737,7 +737,6 @@ function mostrarTela(numero) {
     }
 
 }
-
 
 
 // ======================================
@@ -752,15 +751,12 @@ document.getElementById("cpf")
         .slice(0, 11);
 
     v = v.replace(/(\d{3})(\d)/, "$1.$2");
-
     v = v.replace(/(\d{3})(\d)/, "$1.$2");
-
     v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
 
     this.value = v;
 
 });
-
 
 
 // ======================================
@@ -806,7 +802,6 @@ document.getElementById("telefone")
 });
 
 
-
 // ======================================
 // TELA 1: DADOS DO CLIENTE
 // ======================================
@@ -840,12 +835,10 @@ function irParaOperacao() {
         .getElementById("conta")
         .value.trim();
 
-
     const erro = document
         .getElementById("erroDados");
 
     erro.textContent = "";
-
 
     if (
         !nome ||
@@ -864,7 +857,6 @@ function irParaOperacao() {
 
     }
 
-
     if (!email.checkValidity()) {
 
         erro.textContent =
@@ -874,13 +866,9 @@ function irParaOperacao() {
 
     }
 
-
-    // AVANÇA PARA A TELA DE OPERAÇÃO
-
     mostrarTela(2);
 
 }
-
 
 
 // ======================================
@@ -898,7 +886,6 @@ function irParaDocumentos() {
 
     erro.textContent = "";
 
-
     if (!operacao) {
 
         erro.textContent =
@@ -908,11 +895,9 @@ function irParaDocumentos() {
 
     }
 
-
     mostrarTela(3);
 
 }
-
 
 
 // ======================================
@@ -938,7 +923,6 @@ function finalizarProposta() {
 
     erro.textContent = "";
 
-
     if (!selfie || !documento) {
 
         erro.textContent =
@@ -947,7 +931,6 @@ function finalizarProposta() {
         return;
 
     }
-
 
     if (!consentimento) {
 
@@ -958,16 +941,11 @@ function finalizarProposta() {
 
     }
 
-
-    // FINALIZA A DEMONSTRAÇÃO
-
     mostrarTela(4);
 
 }
-
 
 </script>
 
 </body>
 </html>
-
